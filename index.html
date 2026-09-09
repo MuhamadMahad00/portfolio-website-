@@ -26,7 +26,7 @@
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 body {
   font-family: 'DM Sans', sans-serif;
   background: var(--bg);
@@ -737,18 +737,25 @@ section {
 }
 
 .proj-banner {
-  height: 160px;
+  aspect-ratio: 16 / 9;
+  height: auto;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   overflow: hidden;
+  background: #ffffff;
+}
+.proj-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 0.5s ease;
 }
 .proj-banner::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, transparent 30%, var(--card) 100%);
+  display: none;
 }
 
 .banner-icon {
@@ -758,6 +765,7 @@ section {
   transition: transform 0.5s ease;
 }
 .proj-card:hover .banner-icon { transform: scale(1.15) rotate(5deg); }
+.proj-card:hover .proj-banner img { transform: scale(1.04); }
 
 /* Gradient Banners */
 .gb-futurepath { background: linear-gradient(135deg, #09203f 0%, #537895 100%); }
@@ -1051,6 +1059,67 @@ footer span { color: var(--accent); font-weight: 600; }
   .skills-cats { grid-template-columns: 1fr; }
   .hero-avatar-card { width: 280px; height: 340px; }
 }
+
+/* Fluid layout safeguards for tablets and phones */
+img, svg, video, canvas { max-width: 100%; }
+.hero-inner, .about-grid, .contact-grid, .stats-grid, .skills-cats, .proj-grid,
+.experience-grid, .timeline, .section-inner { min-width: 0; }
+.hero-inner > *, .about-grid > *, .contact-grid > *, .skills-cats > *, .proj-grid > *,
+.experience-grid > *, .timeline > * { min-width: 0; }
+
+@media (max-width: 1100px) {
+  nav { padding-left: 4%; padding-right: 4%; }
+  .hero, .section { padding-left: 4%; padding-right: 4%; }
+  .hero-inner, .contact-grid { gap: 2.5rem; }
+  .skills-grid, .proj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skills-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  nav { min-height: 66px; padding-top: 0.85rem; padding-bottom: 0.85rem; }
+  .logo { font-size: 1.15rem; }
+  nav > div:last-child { gap: 0.75rem !important; }
+  nav .hire-btn { display: none; }
+  .nav-links { right: 0; width: min(280px, calc(100vw - 32px)); transform: translateX(100%); transition: transform 0.4s ease; }
+  .nav-links.active { right: 0; transform: translateX(0); }
+
+  .hero { min-height: auto; padding-top: 8rem; padding-bottom: 5rem; }
+  .hero-inner { gap: 2.5rem; }
+  h1 { font-size: clamp(2.25rem, 11vw, 3.6rem); overflow-wrap: anywhere; }
+  .role-line { justify-content: center; flex-wrap: wrap; min-height: 0; }
+  .hero p { font-size: 0.98rem; line-height: 1.7; }
+  .hero-btns { width: 100%; justify-content: center; gap: 0.75rem; }
+  .btn-p, .btn-s { flex: 1 1 180px; justify-content: center; padding-left: 1rem; padding-right: 1rem; }
+  .hero-tags { justify-content: center; }
+  .hero-avatar-card { width: min(280px, 100%); height: auto; aspect-ratio: 280 / 340; }
+
+  .section { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+  .section-head { margin-bottom: 2rem; }
+  .section-title { font-size: clamp(1.8rem, 8vw, 2.5rem); }
+  .about-grid, .contact-grid { gap: 2rem; }
+  .stats-grid, .skills-grid, .skills-cats, .proj-grid, .projects-grid { grid-template-columns: minmax(0, 1fr); }
+  .stat-card, .skill-cat, .project-card, .experience-card { min-width: 0; }
+  .project-card, .skill-cat, .contact-form { padding: 1.35rem; }
+  .project-card h3, .skill-cat h3 { overflow-wrap: anywhere; }
+  .clink { min-width: 0; padding: 0.9rem 1rem; }
+  .clink-val { overflow-wrap: anywhere; }
+  .contact-form { border-radius: 18px; }
+  .modal-overlay { padding: 1rem; }
+  .modal-content { max-height: calc(100vh - 2rem); padding: 1.5rem; border-radius: 18px; }
+}
+
+@media (max-width: 480px) {
+  nav { padding-left: 1rem; padding-right: 1rem; }
+  .hero, .section { padding-left: 1rem; padding-right: 1rem; }
+  .available-badge { max-width: 100%; text-align: center; }
+  .hero-btns { flex-direction: column; }
+  .btn-p, .btn-s { width: 100%; flex-basis: auto; }
+  .htag { font-size: 0.72rem; }
+  .section-kicker { font-size: 0.72rem; }
+  input, textarea { font-size: 16px; }
+  footer { padding: 2rem 1rem; }
+}
 </style>
 </head>
 <body>
@@ -1343,7 +1412,7 @@ footer span { color: var(--accent); font-weight: 600; }
     <div class="proj-card" data-category="xml genai">
       <div class="proj-banner gb-futurepath">
         <span class="badge-featured">NEW · FEATURED</span>
-        <span class="banner-icon">🎯</span>
+        <img src="future path.png" alt="FuturePath AI career counselling platform preview">
       </div>
       <div class="proj-body">
         <div class="proj-title">FuturePath — AI-Powered Career Recommendation & Counseling</div>
@@ -1365,7 +1434,7 @@ footer span { color: var(--accent); font-weight: 600; }
     <div class="proj-card" data-category="genai xml">
       <div class="proj-banner gb-mindsync">
         <span class="badge-featured">NEW · FEATURED</span>
-        <span class="banner-icon">🧠</span>
+        <img src="mindsync mental health system.png" alt="MindSync mental health AI platform preview">
       </div>
       <div class="proj-body">
         <div class="proj-title">MindSync — Agentic GenAI & Explainable ML Mental Health Platform</div>
@@ -1386,7 +1455,7 @@ footer span { color: var(--accent); font-weight: 600; }
     <!-- PROJECT 3: Tax Assistant -->
     <div class="proj-card" data-category="rag genai">
       <div class="proj-banner gb-tax">
-        <span class="banner-icon">📚</span>
+        <img src="pakistan tax freelacing ai assistent.png" alt="Pakistan Freelancer Tax AI Assistant preview">
       </div>
       <div class="proj-body">
         <div class="proj-title">Pakistan Freelancer Tax AI Assistant</div>
@@ -1406,7 +1475,7 @@ footer span { color: var(--accent); font-weight: 600; }
     <!-- PROJECT 4: Multi-Agent Platform -->
     <div class="proj-card" data-category="genai">
       <div class="proj-banner gb-multiagent">
-        <span class="banner-icon">📈</span>
+        <img src="multi agent plateform.png" alt="Multi-Agent AI workflow platform preview">
       </div>
       <div class="proj-body">
         <div class="proj-title">Multi-Agent AI Workflow Orchestration Platform</div>
@@ -1426,7 +1495,7 @@ footer span { color: var(--accent); font-weight: 600; }
     <!-- PROJECT 5: NeuralDesk -->
     <div class="proj-card" data-category="genai rag">
       <div class="proj-banner gb-neural">
-        <span class="banner-icon">🤝</span>
+        <img src="neural desk.png" alt="NeuralDesk multi-agent research system preview">
       </div>
       <div class="proj-body">
         <div class="proj-title">NeuralDesk — Multi-Agent AI Research System</div>
@@ -1446,7 +1515,7 @@ footer span { color: var(--accent); font-weight: 600; }
     <!-- PROJECT 6: Smart MCP -->
     <div class="proj-card" data-category="genai rag">
       <div class="proj-banner gb-mcp">
-        <span class="banner-icon">💬</span>
+        <img src="smart mxp.png" alt="Smart MCP autonomous AI assistant preview">
       </div>
       <div class="proj-body">
         <div class="proj-title">Smart MCP — Autonomous AI Assistant</div>
@@ -1466,7 +1535,7 @@ footer span { color: var(--accent); font-weight: 600; }
     <!-- PROJECT 7: AI Personal Assistant -->
     <div class="proj-card" data-category="rag">
       <div class="proj-banner gb-assistant">
-        <span class="banner-icon">⚙️</span>
+        <img src="ChatGPT Image Sep 9, 2026, 10_31_01 PM.png" alt="AI Personal Assistant with n8n and Streamlit preview">
       </div>
       <div class="proj-body">
         <div class="proj-title">AI Personal Assistant & Workflow Automator</div>
